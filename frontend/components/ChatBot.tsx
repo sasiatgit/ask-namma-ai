@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import { sendMessage } from "../services/chatService";
@@ -76,18 +77,17 @@ export default function ChatBot() {
             <header className="brand-header">
                 <div className="brand-mark" aria-hidden="true">✈</div>
                 <div><h1>Ask Namma AI</h1><p>Your NammaTravelAssist AI Assistant</p></div>
-                <span className="demo-badge">A little guidance. A better journey.</span>
+                
             </header>
             <section className="chat-card" aria-label="Ask Namma AI chat">
                 <div className="chat-toolbar"><span><span className="status-dot" /> Namma AI <span className="toolbar-detail"> / Your travel companion</span></span><span className="demo-label">DEMO</span></div>
                 <div className="conversation" ref={conversation} onScroll={e => { const el = e.currentTarget; nearBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 100; }}>
                     {messages.length === 0 && <div className="welcome">
-                        <div className="welcome-icon" aria-hidden="true">✧</div>
-                        <span className="eyebrow">TRAVEL WITH A LITTLE MORE CLARITY</span>
-                        <h2>Hi! I’m Namma AI <span>👋</span></h2>
-                        <p>Ask me anything about NammaTravelAssist.<br />From traveller verification to how assistance works, let’s get you started.</p>
-                        <div className="suggestions">{suggestions.map((text, index) => <button key={text} disabled={loading || exhausted || used === null} onClick={() => { setQuestion(text); input.current?.focus(); }}><span className="suggestion-number">0{index + 1}</span>{text}<span aria-hidden="true">↗</span></button>)}</div>
-                        <p className="welcome-note">Verification · Travel assistance · Platform rules · Safety</p>
+                        <Image className="welcome-art" src="/namma-travel.jpg" width={1536} height={1024} alt="A white paper plane travelling around a blue globe" priority />
+                        <h2>Your journey, made clearer.</h2>
+                        <p>Hi, I’m Namma AI. Ask me anything about NammaTravelAssist.</p>
+                        <div className="suggestions">{suggestions.map((text) => <button key={text} disabled={loading || exhausted || used === null} onClick={() => { setQuestion(text); input.current?.focus(); }}>{text}<span aria-hidden="true">↗</span></button>)}</div>
+                        
                     </div>}
                     <div role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
                         {messages.map((message, index) => <article key={index} className={`message ${message.role}`}>
@@ -98,7 +98,7 @@ export default function ChatBot() {
                     {loading && <div className="thinking" role="status"><span className="thinking-dots" aria-hidden="true">•••</span> Namma AI is thinking...</div>}
                 </div>
                 <div className="composer-area">
-                    <div className="usage-row"><span aria-live="polite">{used === null ? "Loading demo allowance…" : `${used} of ${MAX_QUESTIONS} questions used`}</span><span>Made for curious travellers</span></div>
+                    <div className="usage-row"><span aria-live="polite">{used === null ? "Loading demo allowance…" : `${used} of ${MAX_QUESTIONS} questions used`}</span></div>
                     <progress aria-label="Demo questions used" max={MAX_QUESTIONS} value={used ?? 0} />
                     {exhausted && <p className="limit-message" role="status">Thanks for trying Ask Namma AI! You&apos;ve completed your 5 demo questions.</p>}
                     <form className="composer" onSubmit={e => { e.preventDefault(); void handleSend(); }}>
@@ -107,7 +107,7 @@ export default function ChatBot() {
                         <button type="submit" disabled={loading || exhausted || used === null || !question.trim()}>Send <span aria-hidden="true">↗</span></button>
                     </form>
                     {storageWarning && <p className="storage-note">Browser storage is unavailable. Your allowance can only be saved for this visit.</p>}
-                    <p className="composer-note">A helpful starting point for your NammaTravelAssist journey.</p>
+                    
                 </div>
             </section>
             <footer>Powered by <strong>NammaTravelAssist</strong></footer>
