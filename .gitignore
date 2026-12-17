@@ -13,3 +13,7 @@ node_modules/
 .next/
 
 storage/chroma_db/
+
+.venv_prod_test/
+
+requirements-dev-backup.txt
