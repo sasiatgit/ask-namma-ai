@@ -17,3 +17,10 @@ storage/chroma_db/
 .venv_prod_test/
 
 requirements-dev-backup.txt
+
+chat_old.py
+
+.venv312/
+
+.DS_Store
+backend-git-backup-*/

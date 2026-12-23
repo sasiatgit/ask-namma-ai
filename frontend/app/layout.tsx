@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ask Namma AI | NammaTravelAssist",
-  description: "Your NammaTravelAssist AI assistant for traveller verification, travel assistance, platform rules and safety.",
+  title: "NammaTravelAssist | Every journey is better with a helping hand",
+  description: "Find a travel companion for yourself or a loved one, or help someone travelling your way. Join NammaTravelAssist for free.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
