@@ -36,8 +36,8 @@ body {
   text-align: center;
 }
 
-.landing-brand {
-  margin: 0 0 32px;
+.landing-caption {
+  margin: 32px 0 0;
   font-size: clamp(18px, 3vw, 23px);
   font-weight: 700;
   letter-spacing: -0.6px;
@@ -45,11 +45,12 @@ body {
 
 .landing h1 {
   margin: 0;
-  font-size: clamp(36px, 6vw, 68px);
-  font-weight: 700;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .landing-description {
@@ -59,13 +60,6 @@ body {
   font-size: clamp(16px, 2vw, 18px);
   line-height: 1.8;
   text-wrap: pretty;
-}
-
-.landing-notice {
-  margin: 28px auto 0;
-  color: #315369;
-  font-size: 14px;
-  line-height: 1.7;
 }
 
 .join-link {
@@ -91,7 +85,6 @@ body {
 
 @media (max-width: 480px) {
   .landing { padding: 48px 20px; }
-  .landing-brand { margin-bottom: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
